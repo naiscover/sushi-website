@@ -1,6 +1,8 @@
 // Bookings are emailed by Formspree (https://formspree.io). Create a form there
 // and paste its ID here: the last part of https://formspree.io/f/abcdwxyz.
+// While it is empty the page is a demo: nothing is sent, and it says so.
 const FORM_ID = ''
+export const DEMO = !FORM_ID
 
 export const PHONE = '03-0000-0000'
 
@@ -44,11 +46,7 @@ export function check({ day, time, name, phone }) {
 
 /** Emails the booking to the restaurant. Throws if it was not accepted. */
 export async function sendBooking({ guests, day, time, name, phone, avoid, trap }, changed) {
-  if (!FORM_ID) {
-    // while developing, let the page be tried out; a live site must never pretend
-    if (import.meta.env.DEV) return console.warn('Booking not sent: FORM_ID is empty in src/lib/booking.js')
-    throw new Error('No FORM_ID set')
-  }
+  if (DEMO) return
   const seating = SEATINGS.find(s => s.id === time)
   const body = new FormData()
   const fields = {

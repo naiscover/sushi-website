@@ -7,7 +7,7 @@ import InkText from './InkText'
 import Nav from './Nav'
 import { reducedMotion } from '../lib/util'
 import { circle, pole } from '../lib/strokes'
-import { PHONE, SEATINGS, check, isClosed, longDay, monthOf, seats, sendBooking, todayInTokyo, yen } from '../lib/booking'
+import { DEMO, PHONE, SEATINGS, check, isClosed, longDay, monthOf, seats, sendBooking, todayInTokyo, yen } from '../lib/booking'
 
 const KANJI = ['一', '二', '三', '四', '五', '六']
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -149,6 +149,7 @@ function Thanks({ booking, onChange }) {
       <InkText as="h1" play="now" className="thanks-title tate" lines={['お待ちして', 'おります。']} label="We look forward to seeing you." />
       <div>
         <p>Thank you, {booking.name.trim()}. We have your request for {longDay(booking.day)} at {booking.time}, and we’ll call you to confirm.</p>
+        {DEMO && <p className="demo">This is a demo site, so no booking was made.</p>}
         <button type="button" className="text-link" onClick={onChange}>Change something</button>
       </div>
     </div>

@@ -68,6 +68,7 @@ legend { padding: 0; font-size: 1.7em; line-height: 1.4; letter-spacing: 0.08em;
 .thanks { display: grid; grid-template-columns: auto minmax(0, 24em); gap: 7vw; align-items: end; outline: none; }
 .thanks-title { font-size: clamp(44px, min(6vw, 9.5vh), 104px); line-height: 1.25; letter-spacing: 0.14em; }
 .thanks p { font-size: 1.2em; }
+.thanks .demo { margin-top: 1em; padding-left: 0.7em; border-left: 5px solid var(--ink); }
 .text-link { margin-top: 1.4em; }
 
 @media (max-width: 900px) {
