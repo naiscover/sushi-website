@@ -7,9 +7,9 @@ export const DEMO = !FORM_ID
 export const PHONE = '03-0000-0000'
 
 export const SEATINGS = [
-  { id: '12:00', ja: '昼', name: 'Lunch', pieces: 'Ten pieces', price: 8800 },
-  { id: '17:30', ja: '夕', name: 'Dinner', pieces: 'Sixteen pieces', price: 18000 },
-  { id: '20:00', ja: '夜', name: 'Dinner', pieces: 'Sixteen pieces', price: 18000 }
+  { id: '12:00', ja: '昼', name: 'Lunch', nameJa: 'ランチ', pieces: ['Ten pieces', '十貫'], price: 8800 },
+  { id: '17:30', ja: '夕', name: 'Dinner', nameJa: 'ディナー', pieces: ['Sixteen pieces', '十六貫'], price: 18000 },
+  { id: '20:00', ja: '夜', name: 'Dinner', nameJa: 'ディナー', pieces: ['Sixteen pieces', '十六貫'], price: 18000 }
 ]
 
 export const yen = n => `¥${n.toLocaleString('en-US')}`
@@ -21,15 +21,15 @@ export const isoOf = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slic
 /** Today at the counter, wherever the guest is. */
 export const todayInTokyo = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })
 export const isClosed = iso => utc(iso).getUTCDay() < 2 // Sunday and Monday
-export const longDay = iso => utc(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+export const longDay = (iso, locale = 'en-GB') => utc(iso).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 
 /** The month `offset` months after the one `today` is in, weeks starting on Monday. */
-export function monthOf(today, offset) {
+export function monthOf(today, offset, locale) {
   const [y, m] = today.split('-').map(Number)
   const first = utc(isoOf(y, m - 1 + offset, 1))
   const count = new Date(Date.UTC(y, m + offset, 0)).getUTCDate()
   return {
-    name: first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    name: first.toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     blanks: (first.getUTCDay() + 6) % 7,
     days: Array.from({ length: count }, (_, i) => isoOf(y, m - 1 + offset, i + 1))
   }
@@ -37,10 +37,10 @@ export function monthOf(today, offset) {
 
 export function check({ day, time, name, phone }) {
   const errors = {}
-  if (!day) errors.day = 'Pick a day.'
-  if (!time) errors.time = 'Pick a time.'
-  if (!name.trim()) errors.name = 'Tell us your name.'
-  if (phone.replace(/\D/g, '').length < 7) errors.phone = 'Enter a phone number we can reach you on.'
+  if (!day) errors.day = ['Pick a day.', '日をお選びください。']
+  if (!time) errors.time = ['Pick a time.', '時間をお選びください。']
+  if (!name.trim()) errors.name = ['Tell us your name.', 'お名前をご記入ください。']
+  if (phone.replace(/\D/g, '').length < 7) errors.phone = ['Enter a phone number we can reach you on.', 'ご連絡のつく電話番号をご記入ください。']
   return errors
 }
 

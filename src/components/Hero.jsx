@@ -6,6 +6,7 @@ import InkText from './InkText'
 import InkScene from './InkScene'
 import Enso from './Enso'
 import Nav from './Nav'
+import { t } from '../lib/lang'
 import { splatter } from '../lib/brush'
 import { reducedMotion } from '../lib/util'
 
@@ -53,17 +54,17 @@ export default function Hero() {
 
   return (
     <header className="hero" ref={root} id="top">
-      <InkScene ref={scene} alt="Edo-period woodblock print of fishing boats off Tsukuda island: a fisherman scoops the catch beside a great square net while smoke curls from the brazier at the bow" />
+      <InkScene ref={scene} alt={t('Edo-period woodblock print of fishing boats off Tsukuda island: a fisherman scoops the catch beside a great square net while smoke curls from the brazier at the bow', '佃島沖の漁船を描いた江戸時代の版画。大きな四つ手網のそばで漁師が魚をすくい、舳先の篝火から煙がのぼる')} />
       <Brush ref={brush} make={water} play="manual" after={spray} className="hero-stroke" />
       <span className="drop" aria-hidden="true" />
 
       <Nav className="hero-ui" />
 
       <InkText as="h1" play="now" delay={1.1} className="hero-title tate" lines={['一筆、', '一貫。']}
-        label="Hitofude. One stroke, one piece." />
+        label={t('Hitofude. One stroke, one piece.', '一筆、一貫。')} />
 
-      <p className="hero-line hero-ui">One stroke, <br />one piece.</p>
-      <Enso className="hero-enso hero-ui" href="reserve.html" delay={2.4}>Reserve <br />a seat</Enso>
+      <p className="hero-line hero-ui">{t(<>One stroke, <br />one piece.</>, <>ひと筆ごとに、<br />ひと握り。</>)}</p>
+      <Enso className="hero-enso hero-ui" href="reserve.html" delay={2.4}>{t(<>Reserve <br />a seat</>, 'ご予約')}</Enso>
     </header>
   )
 }

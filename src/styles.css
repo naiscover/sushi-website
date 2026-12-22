@@ -26,7 +26,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .ink-char { opacity: 0; }
 
 /* Small practical text: the same calligrapher's upright hand, easier to read. */
-.what, .note, .price, .menu-head p, .omakase > p, .visit dl, .call { font-family: 'Yuji Syuku', 'Yu Mincho', serif; letter-spacing: 0.01em; }
+.what, .note, .price, .menu-head p, .omakase > p, .visit dl, .call, .contains, .rules, .allergy, .questions p, .way p, .map-label, .text-link, .demo-line, .confession, .lost p { font-family: 'Yuji Syuku', 'Yu Mincho', serif; letter-spacing: 0.01em; }
 
 /* Hero */
 .hero { position: relative; height: 100svh; min-height: 600px; overflow: clip; container-type: size; --water: 78cqh; --thick: min(11cqh, 18cqw); }
@@ -40,10 +40,17 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
   display: flex; justify-content: space-between; align-items: flex-start;
 }
 .nav ul { display: flex; gap: clamp(20px, 4vw, 72px); }
-.nav li a, .visit footer a {
-  padding: 8px 0; background: linear-gradient(var(--ink), var(--ink)) 0 92% / 0 1.5px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+.nav li a, .nav-lang, .visit .top-link {
+  padding: 8px 0; background: linear-gradient(var(--ink), var(--ink)) 0 92% / 0 1.5px no-repeat; white-space: nowrap; transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.nav li a:hover, .visit footer a:hover { background-size: 100% 1.5px; }
+.nav li a:hover, .nav-lang:hover, .visit .top-link:hover { background-size: 100% 1.5px; }
+.nav ul { align-items: center; }
+/* a dab of ink: uneven corners, like a loaded brush pressed down */
+.nav li .nav-reserve {
+  display: block; margin-top: -4px; padding: 10px 24px 11px; color: #fff; background: var(--ink);
+  border-radius: 46% 54% 38% 62% / 62% 44% 56% 38%; transition: border-radius 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav li .nav-reserve:hover { background-size: auto; border-radius: 58% 42% 60% 40% / 40% 60% 42% 58%; }
 .brand { display: flex; align-items: flex-start; gap: 0.7em; }
 .brand [lang] { writing-mode: vertical-rl; font-size: 1.75em; line-height: 1; letter-spacing: 0.12em; }
 .hero-title {
@@ -71,6 +78,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .menu { padding: 8vh var(--gutter) 12vh; }
 .menu-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2em; margin-bottom: 1.5vh; }
 .menu-head p { font-size: 1.15em; }
+.menu-head a, .text-link { color: var(--ink); white-space: nowrap; border-bottom: 1.5px solid; }
+.menu-head a { margin-left: 1em; }
 
 .rail-in { position: relative; }
 .pole { height: 18px; }
@@ -117,10 +126,11 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .piece-maki { width: 44%; }
 .piece-zuke, .piece-ika { width: 48%; }
 .piece-tekkadon { bottom: 2%; max-height: 98%; }
-.menu-detail { min-height: 11em; align-content: center; }
+.menu-detail { min-height: 13.5em; align-content: center; }
 .menu-detail h3 { font-size: 2.6em; line-height: 1.35; }
 .menu-detail .what { color: var(--wash); }
 .menu-detail .note { max-width: 22em; margin-top: 0.7em; }
+.menu-detail .contains { margin-top: 0.5em; color: var(--wash); }
 .menu-detail .price { margin-top: 0.7em; font-size: 1.25em; }
 
 @media (max-width: 1100px) {
@@ -137,6 +147,54 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .ink-image.tray { aspect-ratio: 0.8; }
 .omakase > p { max-width: 27em; margin: 1.2em auto 0; font-size: 1.1em; }
 
+/* The month's board */
+.season { display: flex; justify-content: center; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: 7vh; }
+.season .hung { width: 124px; flex: none; }
+.season-board { position: relative; isolation: isolate; display: grid; place-items: center; height: 196px; padding-top: 22px; }
+.season-board span { writing-mode: vertical-rl; font-size: 38px; line-height: 1; letter-spacing: 0.1em; }
+.season h3 { font-size: 2em; line-height: 1.35; }
+.season .what { color: var(--wash); }
+.season .note { max-width: 20em; margin-top: 0.4em; }
+
+/* The chef (real) */
+.chef { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 5vw; align-items: center; max-width: 1560px; margin: 0 auto; padding: 8vh var(--gutter) 12vh; }
+.chef-portrait { position: relative; }
+.chef-portrait img { display: block; width: 100%; height: auto; }
+.chef-portrait .chef-fish { position: absolute; inset: 0; }
+.mhm { font-size: 1.35em; margin-bottom: 1.4em; }
+.chef h3 { font-size: 1.7em; line-height: 1.4; letter-spacing: 0.06em; margin-bottom: 0.6em; }
+.confession { margin-top: 1.8em; padding-left: 0.7em; border-left: 5px solid var(--ink); }
+
+@media (max-width: 900px) {
+  .chef { grid-template-columns: minmax(0, 1fr); gap: 5vh; }
+  .chef-portrait { max-width: 560px; }
+}
+
+/* Page not found */
+.lost { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: max(17vh, 140px) var(--gutter) 5vh; overflow: clip; }
+.lost > img { position: absolute; z-index: -1; right: 2vw; top: 12vh; height: 74vh; opacity: 0.85; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); }
+.lost main p { max-width: 24em; margin: 1.4em 0 1.6em; }
+.lost .ink-line { display: block; }
+
+/* Good to know */
+.know { max-width: 1440px; margin: 0 auto; padding: 8vh var(--gutter) 12vh; }
+.know-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7vh 8vw; margin-top: 5vh; }
+.know h3, .way h3 { font-size: 1.7em; line-height: 1.4; letter-spacing: 0.06em; margin-bottom: 0.6em; }
+.rules { display: grid; gap: 1.1em; }
+.rules div { display: grid; grid-template-columns: 8.5em 1fr; }
+.rules dt { color: var(--wash); }
+.allergy { display: grid; gap: 1.1em; max-width: 34em; }
+.questions { grid-column: 1 / -1; }
+.questions details { border-top: 1.5px solid var(--ink); }
+.questions details:last-child { border-bottom: 1.5px solid var(--ink); }
+.questions summary { display: flex; justify-content: space-between; gap: 1em; padding: 0.7em 0; font-size: 1.2em; line-height: 1.5; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+#allergies { scroll-margin-top: 24vh; }
+/* a brushed cross that loses its upright when opened */
+.questions summary::after { content: '十' / ''; }
+.questions details[open] summary::after { content: '一' / ''; }
+.questions p { max-width: 38em; padding-bottom: 1.3em; }
+
 /* Visit */
 .visit { position: relative; padding: 14vh var(--gutter) 5vh; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; overflow: clip; }
 .visit-ink { position: absolute; z-index: -1; left: -6vw; top: 0; width: min(62vw, 1200px); opacity: 0.16; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); }
@@ -150,28 +208,57 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .call span { display: block; }
 .call strong { white-space: nowrap; font-weight: 400; font-size: min(2.5em, 10.5vw); letter-spacing: 0.06em; background: linear-gradient(var(--ink), var(--ink)) 0 96% / 100% 2px no-repeat; transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .call:hover strong { background-size: 0 2px; background-position: 100% 96%; }
+/* the walk from the station */
+.way { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 6vw; align-items: center; margin-top: 8vh; }
+.way .text-link { display: inline-block; margin-top: 1.2em; }
+.map { position: relative; aspect-ratio: 1.6; }
+.map > .brush { position: absolute; inset: 0; }
+.map-river { opacity: 0.22; }
+.map-street { opacity: 0.4; }
+.map > span { position: absolute; }
+.map-station { width: 5%; aspect-ratio: 1; translate: -50% -50%; background: #fff; border: 5px solid var(--ink); border-radius: 48% 52% 50% 50% / 52% 48% 51% 49%; }
+.map-counter { display: grid; place-items: center; width: 17%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(#fff 58%, transparent 60%); }
+.map-counter .brush { position: absolute; inset: 0; }
+.map-counter b { position: relative; writing-mode: vertical-rl; font: 400 clamp(17px, 2vw, 32px)/1 'Yuji Boku', serif; }
+.map-label { line-height: 1.3; background: #fff; padding: 0 0.3em; }
+.map-label.end { right: 0; text-align: right; }
+.map-label.upright { writing-mode: vertical-rl; background: none; }
+
 .visit footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 8vh; }
+.demo-line { flex: 0 0 100%; margin-top: 2em; color: var(--wash); }
 .foot-stroke { flex: 0 0 100%; height: 54px; margin-bottom: 1.6em; }
 
 @media (max-width: 760px) {
-  .nav ul { gap: 16px; }
+  .nav ul { gap: 11px; font-size: 0.82em; }
+  .nav li .nav-reserve { padding: 8px 12px 9px; }
   .brand span:last-child { display: none; }
   .hero { --water: 75cqh; }
-  .hero-title { left: auto; right: var(--gutter); top: 9.5vh; font-size: min(4.5vh, 10vw); }
+  .hero-title { left: auto; right: var(--gutter); top: max(11vh, 82px); font-size: min(4.5vh, 10vw); }
   /* the print is far wider than a phone, so frame the near boat */
   .scene { --w: min(160cqw, 76cqh); right: auto; left: calc(50cqw - var(--w) * 0.57); }
   .hero-line { bottom: 3.5vh; }
   .hero-enso { width: 124px; height: 124px; right: 14px; bottom: 1.5vh; }
 
+  .lost > img { right: -40vw; top: 22vh; height: 56vh; opacity: 0.3; }
+
   .menu { padding-block: 9vh; }
   .menu-stage { display: block; margin-top: 3vh; }
   .menu-plate { height: 58vw; }
   .menu-piece { width: 72%; }
-  .menu-detail { margin-top: 3vh; min-height: 12.5em; }
+  .menu-detail { margin-top: 3vh; min-height: 15em; }
+  .menu-head a { margin-left: 0; }
 
   .omakase .section-title { font-size: 10vw; letter-spacing: 0.02em; }
   .omakase-photos { grid-template-columns: 1fr; margin-bottom: 6vh; }
   .ink-image.tray { aspect-ratio: 1; }
+
+  .know-grid { grid-template-columns: minmax(0, 1fr); }
+  .rules div { grid-template-columns: 1fr; }
+  .way { grid-template-columns: minmax(0, 1fr); gap: 4vh; }
+  .map { aspect-ratio: 1.15; }
+  .map-label { font-size: 0.85em; }
+  .map-station { width: 7%; border-width: 4px; }
+  #allergies { scroll-margin-top: 8vh; }
 
   .visit { display: block; padding-top: 8vh; }
   .visit-ink { width: 130vw; }
@@ -180,3 +267,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
   .visit dl div { grid-template-columns: 5em 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ink-char { opacity: 1; } }
+
+/* on phones Omakase and Visit are a scroll away, but Reserve should not be */
+@media (max-width: 480px) { .nav li:nth-child(2) { display: none; } }
+@media (max-width: 350px) { .nav li:nth-child(3) { display: none; } }

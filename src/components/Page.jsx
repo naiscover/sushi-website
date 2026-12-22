@@ -5,6 +5,7 @@ import 'lenis/dist/lenis.css'
 import { reducedMotion } from '../lib/util'
 import SplashCursor from './reactbits/SplashCursor'
 
+const INK = ['#0c0c0e']
 const inkCursor = matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion()
 
 /** What every page shares: smooth scrolling and ink that follows the cursor. */
@@ -26,7 +27,7 @@ export default function Page({ children }) {
   return (
     <>
       {inkCursor && (
-        <SplashCursor theme="light" rainbow={false} colors={['#0c0c0e']} intensity={0.55} size={0.7}
+        <SplashCursor theme="light" rainbow={false} colors={INK} intensity={0.55} size={0.7}
           force={0.7} swirl={5} trail={0.8} shading={0} quality="medium" intro={false} zIndex={-1} />
       )}
       {children}

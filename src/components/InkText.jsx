@@ -2,11 +2,16 @@ import { useEffect, useId, useRef } from 'react'
 import gsap from 'gsap'
 import { reducedMotion } from '../lib/util'
 
+/** New wording, as when the language changes, is inked afresh. */
+export default function InkText(props) {
+  return <Ink key={props.lines.join('|')} {...props} />
+}
+
 /**
  * Text that soaks into the page: each character starts as a blot of ink and
  * tightens into its strokes. Blur + alpha threshold in one SVG filter.
  */
-export default function InkText({ lines, as: Tag = 'h2', className = '', play = 'view', delay = 0, label, lang = 'ja' }) {
+function Ink({ lines, as: Tag = 'h2', className = '', play = 'view', delay = 0, label, lang = 'ja' }) {
   const root = useRef(null)
   const id = useId().replace(/[^a-z0-9]/gi, '')
 

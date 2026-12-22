@@ -3,23 +3,11 @@ import gsap from 'gsap'
 import Board from './Board'
 import Brush from './Brush'
 import InkText from './InkText'
+import Season from './Season'
 import { img, reducedMotion } from '../lib/util'
+import { t } from '../lib/lang'
 import { pole } from '../lib/strokes'
-
-const ITEMS = [
-  { id: 'akami', ja: '赤身', name: 'Akami', what: 'Lean bluefin tuna', note: 'Deep, clean, a little like iron. Brushed once with soy.', price: '¥600' },
-  { id: 'chutoro', ja: '中とろ', name: 'Chutoro', what: 'Medium fatty tuna', note: 'The cut between lean and belly. It softens as you lift it.', price: '¥900' },
-  { id: 'otoro', ja: '大とろ', name: 'Otoro', what: 'Fatty tuna belly', note: 'Marbled pink and cut thick. Gone almost before you chew.', price: '¥1,200' },
-  { id: 'sake', ja: '鮭', name: 'Sake', what: 'Salmon', note: 'Sweet and full, sliced long so it drapes over the rice.', price: '¥500' },
-  { id: 'aji', ja: '鯵', name: 'Aji', what: 'Horse mackerel', note: 'Bright silver skin, grated ginger, spring onion.', price: '¥550' },
-  { id: 'ika', ja: '烏賊', name: 'Ika', what: 'Squid', note: 'Glassy and cool, with a gentle bite. Good with a little salt.', price: '¥450' },
-  { id: 'tako', ja: '蛸', name: 'Tako', what: 'Octopus', note: 'Simmered slowly until tender, then sliced on the slant.', price: '¥500' },
-  { id: 'ebi', ja: '海老', name: 'Ebi', what: 'Sweet prawn', note: 'Two to a piece, served raw with the tails left on.', price: '¥600' },
-  { id: 'unagi', ja: '鰻', name: 'Unagi', what: 'Grilled eel', note: 'Charred over coals and glazed with sweet soy.', price: '¥800' },
-  { id: 'zuke', ja: '漬け', name: 'Zuke', what: 'Soy-cured tuna', note: 'Rested in soy and mirin, held with a belt of nori.', price: '¥700' },
-  { id: 'maki', ja: '海老巻', name: 'Ebi maki', what: 'Prawn and cucumber roll', note: 'Rolled last, so the nori is still crisp in your hand.', price: '¥800' },
-  { id: 'tekkadon', ja: '鉄火丼', name: 'Tekkadon', what: 'Tuna over rice', note: 'A whole bowl of lean tuna on warm rice, with shiso.', price: '¥2,400' }
-]
+import { ITEMS } from '../lib/menu'
 
 const seat = (w, h) => ({
   size: h * 0.6,
@@ -29,6 +17,8 @@ const seat = (w, h) => ({
   path: t => [w * (0.03 + 0.94 * t), h * (0.56 - 0.12 * t + 0.05 * Math.sin(t * 5))],
   width: t => 0.8 + 0.25 * Math.exp(-Math.pow((t - 0.08) / 0.12, 2)) - 0.25 * t
 })
+const title = it => t(`${it.name}, ${it.what[0].toLowerCase()}`, `${it.ja}、${it.what[1]}`)
+
 export default function Menu() {
   const [active, setActive] = useState(0)
   const rail = useRef(null)
@@ -78,8 +68,8 @@ export default function Menu() {
   return (
     <section className="menu" id="menu">
       <div className="menu-head">
-        <InkText className="section-title" lines={['Menu']} lang="en" />
-        <p>Pick a board to see the piece.</p>
+        <InkText className="section-title" lines={[t('Menu', 'お品書き')]} lang={t('en', 'ja')} />
+        <p>{t('Pick a board to see the piece.', '札を選ぶと、ネタをご覧いただけます。')} <a href="#allergies">{t('Raw fish and allergies', '生ものとアレルギー')}</a></p>
       </div>
 
       <div className="rail" ref={rail}>
@@ -87,7 +77,7 @@ export default function Menu() {
           <Brush make={pole} className="pole" duration={1} />
           <ul>
             {ITEMS.map((it, i) => (
-              <Board key={it.id} ja={it.ja} en={it.name} small={it.price} label={`${it.name}, ${it.what.toLowerCase()}, ${it.price}`}
+              <Board key={it.id} ja={it.ja} en={it.name} small={it.price} label={`${title(it)}, ${it.price}`}
                 index={i} active={i === active} onPick={() => pick(i)} />
             ))}
           </ul>
@@ -98,17 +88,20 @@ export default function Menu() {
         <div className="menu-plate">
           <Brush ref={brush} make={seat} className="menu-stroke" />
           {ITEMS.map((it, i) => (
-            <img key={it.id} src={img(it.id)} alt={i === active ? `${it.name}, ${it.what.toLowerCase()}` : ''}
+            <img key={it.id} src={img(it.id)} alt={i === active ? title(it) : ''}
               className={`menu-piece piece-${it.id} ${i === active ? 'on' : ''}`} />
           ))}
         </div>
         <div className="menu-detail" aria-live="polite">
           <h3>{item.name}</h3>
-          <p className="what">{item.what}</p>
-          <p className="note">{item.note}</p>
+          <p className="what">{t(...item.what)}</p>
+          <p className="note">{t(...item.note)}</p>
+          <p className="contains">{t(...item.contains)}</p>
           <p className="price">{item.price}</p>
         </div>
       </div>
+
+      <Season />
     </section>
   )
 }
